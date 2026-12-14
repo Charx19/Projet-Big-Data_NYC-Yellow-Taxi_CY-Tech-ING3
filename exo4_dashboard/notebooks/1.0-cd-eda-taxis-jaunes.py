@@ -188,6 +188,14 @@ def _(FILTRE, px, requete):
 @app.cell
 def _(mo):
     mo.md("""
+    Dans la catégorie 2, nous avons 3 graphiques : 1 pour illustrer le nombre de courses par jour sur un mois. Cela nous permet de remarquer les cycles semaine/week-end. Pour le 2e, nous voyons la répartition des courses sur une journée. Nous remarquons une demande plus forte en fin d'après-midi. Et finalement, le 3e, pour voir l'intensité de l'activité par jours sur une semaine avec des détails par heures. On voit ainsi le changement d'activité semaine/week-end et l'intensité des fin d'après-midi / début de soirée.
+    """) 
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
     ## 3. Géographie
     """)
     return
@@ -290,6 +298,14 @@ def _(FILTRE, mo, px, requete):
                   title="Courses depuis et vers les aéroports",
                   labels={"aeroport": "", "nb_courses": "Courses", "sens": ""})
     mo.vstack([_fig, _df.round(2)])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    Pour la partie Géographie, nous avons 4 graphiques pour représenter la répartition des trajets par arrondissement et ensuite voir les aéroports. Le premier graphique nous montre que l'écrasante majorité des départs se font à Manhattan (87%).Mais nous remarquons que Queens, avec une quantité bien plus faible, se démarque du reste avec un prix moyen de trajet plus élevé qu'à Manhattan (27 $ vs 68 $). Dans le deuxième graphique, nous approfondissons cette observation pour voir pourquoi cette différence de prix. On remarque que c'est l'aéroport JFK qui rapporte énormément pour les taxis du Queens. Sur le troisième graphique, nous observons si les personnes quittent leur quartier. Nous remarquons que la majorité des trajets pour Manhattan reste dans le même quartier. Finalement, sur le dernier graphique , nous nous focalisons sur les allers-retours des aéroports et, sans surprise, c'est l'aéroport JFK qui a le plus de trajets, mais beaucoup plus de départs que d'arrivées (Ce qui est normal).
+    """) 
     return
 
 
@@ -429,6 +445,26 @@ def _(FILTRE, requete):
 @app.cell
 def _(mo):
     mo.md("""
+    Pour la partie Prix et paiement, nous avons 5 graphiques pour comprendre combien coûte une course, de quoi
+    est composé ce prix et comment les clients paient. Le premier graphique montre la distribution des prix :
+    la majorité des courses coûtent entre 15 et 20 $, avec une longue traîne de courses plus chères au-delà
+    de 100 $. Dans le deuxième graphique, nous décomposons le prix moyen d'une course (environ 30 $) : le compteur
+    représente les deux tiers du prix (20 $), suivi du pourboire (3,9 $) et des suppléments de congestion
+    (environ 2,8 $). Le troisième graphique porte sur les modes de paiement : la carte bancaire est largement
+    majoritaire (60 % des courses), et les clients qui paient par carte laissent en moyenne 14 % de pourboire.
+    Le pourboire des paiements en espèces est à 0 %, mais c'est parce que ces pourboires ne sont pas enregistrés
+    dans les données, pas parce que les clients ne donnent rien. Dans le quatrième graphique, nous regardons le prix
+    selon la distance : le prix augmente presque en ligne droite avec la distance jusqu'à environ 25 miles, ce qui
+    fait de la distance une variable très utile pour prédire le prix à l'exercice 5. Finalement, le tableau des tarifs
+    montre que les forfaits se démarquent nettement, avec par exemple environ 93 $ pour JFK et 138 $ pour Nassau ou
+    Westchester.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
     ## 5. Qualité des données
 
     Les anomalies ne sont pas supprimées lors de l'ingestion (exercice 2) : elles sont
@@ -527,6 +563,25 @@ def _(FILTRE, mo, requete):
               "un **max** très loin du p99 révèle des valeurs aberrantes."),
         _df.round(2),
     ])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    Pour la partie Qualité des données, nous avons regardé les anomalies signalées lors de l'ingestion de
+    l'exercice 2. Les courses problématiques n'ont pas été supprimées : elles sont marquées dans la colonne
+    indicateurs_qualite. Le premier indicateur montre que seule une minorité de courses n'a aucune anomalie,
+    principalement parce que la source de réservation est absente pour 69 % des courses. Dans le deuxième
+    graphique, nous observons que plusieurs indicateurs ont exactement le même nombre de courses (environ 31 %) :
+    tarif absent, passagers absents et détail du prix absent. Le tableau suivant explique pourquoi : 100 % de ces
+    courses sont des courses « Flex Fare ». Il ne s'agit donc pas d'erreurs aléatoires, mais d'un type de course
+    particulier pour lequel ces informations ne sont pas remontées. Nous remarquons aussi des cas plus rares mais
+    réels : 3,8 % des courses ont une distance nulle et 0,4 % un montant négatif (remboursements). Finalement,
+    les statistiques descriptives montrent des valeurs extrêmes aberrantes : une distance maximale de 232 645 miles,
+    une durée de plus de 5 jours ou un prix de plus de 10 000 $, alors que 99 % des courses font moins de 20 miles,
+    70 minutes et 107 $. Ces valeurs devront être filtrées avant d'entraîner le modèle de l'exercice 5.
+    """)
     return
 
 
